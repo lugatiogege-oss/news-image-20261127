@@ -18,8 +18,8 @@ Field counts: {'Defence': 3, 'Disaster': 3, 'Economy': 8, 'Elections': 3, 'Envir
    Kenyan court convicts Paul Mackenzie of manslaughter for 123 Shakahola fast-to-death followers; 29 co-accused also convicted. He is already serving 200 years.
 7. [EAST & SE ASIA · Justice] New Delhi — India rescues 164 trafficked SE Asians (source: Reuters)
    Delhi police free 92 Indonesians and 72 Malaysians confined and forced into a cyber-fraud racket; 350+ phones, ~170 computers and 174 passports seized.
-8. [EUROPE · Security] London — Russian sabotage in Europe up 16% (source: Reuters)
-   IISS counts Russian sabotage incidents up 16% in the year to September; over half hit critical infrastructure, with Germany and Poland most targeted.
+8. [EUROPE · Security] Ludza — NATO jets scramble after drone breaches Latvia (source: Reuters / Army Recognition)
+   An unidentified drone briefly crosses into Latvian airspace near Ludza in the early hours; NATO Baltic Air Policing jets and a Latvian interceptor drone are deployed in response. Alerts in Ludza are lifted within the hour; the drone's origin is unidentified and it is not reported shot down.
 9. [EUROPE · War] Kyiv — Russia launches 155 drones at Ukraine (source: h.ua)
    Air defences down or suppress 110 of 155 drones overnight; strikes recorded at 27 locations, with nine people injured in Kharkiv and Izium.
 10. [EUROPE · Politics] Brussels — €45bn Ukraine loan stalls as 24 of 27 back it (source: Brussels Morning / h.ua)
@@ -34,27 +34,27 @@ Field counts: {'Defence': 3, 'Disaster': 3, 'Economy': 8, 'Elections': 3, 'Envir
 15. [EUROPE · Elections] Madrid — Spain's leaders hold final rallies before vote (source: BBC / AFP)
 16. [EUROPE · War] St Petersburg — Drone attack hits St Petersburg region (source: h.ua)
 17. [EUROPE · War] Tula — Ukraine strikes plant tied to Iskander fuel (source: h.ua)
-18. [EUROPE · War] Kyiv — Nine Ukrainian children returned from Russia (source: h.ua)
+18. [EUROPE · War] Nizhyn — Russian strike on Nizhyn facility kills three, seven hurt (source: Ukrinform / Shelter)
 19. [EUROPE · Economy] London — STOXX 600 up 0.9% as stocks extend recovery (source: Reuters)
-20. [EUROPE · Defence] Kyiv — Ukraine combat-tests Trizub 3000 laser (source: h.ua)
+20. [EUROPE · Defence] Bucharest — Romania orders 66 more Lynx vehicles for €738m (source: Rheinmetall / Reuters)
 21. [N. AMERICA · Economy] New York — Verizon in talks on $6bn deal to buy Fidium (source: Reuters)
 22. [N. AMERICA · Justice] Newmarket — Crown seeks 25 years for poison seller Law (source: AP)
 23. [N. AMERICA · Sport] Toronto — Chisholm Jr. joins Blue Jays on $34.5m deal (source: AP)
 24. [N. AMERICA · Economy] New York — Stocks jump to best week in over a year (source: AP)
 25. [N. AMERICA · Economy] New York — Black Friday shoppers buy needs, not just gifts (source: AP)
 26. [LATIN AMERICA · Security] Mexico City — Mexico complains to US over DEA tip line (source: Reuters)
-27. [LATIN AMERICA · Economy] Rio de Janeiro — Brazil jobless rate hits record-low 5.1% (source: Reuters)
+27. [LATIN AMERICA · Economy] Rio de Janeiro — Brazil jobless rate ties record-low 5.1% (source: Reuters)
 28. [MIDDLE EAST · War] Gaza City — Hamas chief's last son survives Gaza strike (source: Reuters)
 29. [MIDDLE EAST · Defence] Islamabad — Makkah pact chiefs meet in Islamabad (source: AP)
 30. [MIDDLE EAST · Politics] Ankara — Erdoğan ratifies Mecca defence pact (source: Reuters)
 31. [N. AFRICA · Security] Algiers — Algeria busts drug ring, 31 arrested (source: APS)
 32. [SUB-SAHARAN AFRICA · Security] Lubero — Uganda to pull troops from Lubero (source: BBC)
-33. [SUB-SAHARAN AFRICA · Health] Geneva — Gavi restores $214m malaria funding (source: Reuters)
+33. [SUB-SAHARAN AFRICA · Health] Geneva — Gavi set to restore $214m malaria funding (source: Reuters)
 34. [SUB-SAHARAN AFRICA · Elections] Bujumbura — Burundi bars main rival from 2027 race (source: AFP)
 35. [SUB-SAHARAN AFRICA · Politics] Johannesburg — Mashaba re-elected Joburg mayor (source: Reuters)
 36. [SOUTH ASIA · Disaster] Karachi — Karachi collapse toll rises to eight (source: AP)
 37. [SOUTH ASIA · Security] Pathankot — BSF shoots dead Pakistani intruder (source: PTI)
-38. [SOUTH ASIA · Politics] New Delhi — India tells Netflix: block Pakistani shows (source: Reuters)
+38. [SOUTH ASIA · Politics] New Delhi — Modi cabinet clears 50% parliament expansion, women's quota (source: Reuters)
 39. [SOUTH ASIA · Security] Vadodara — Gujarat ATS foils JeM airbase plot (source: PTI / ANI)
 40. [EAST & SE ASIA · Trade] Hanoi — CPTPP opens accession talks with three states (source: Reuters)
 41. [EAST & SE ASIA · Economy] Kuala Lumpur — AirAsia delays staff pay to month-end (source: Reuters)
@@ -70,8 +70,8 @@ Field counts: {'Defence': 3, 'Disaster': 3, 'Economy': 8, 'Elections': 3, 'Envir
 
 ## Excluded earlier news (DATE CHECK footer)
 
-26 Nov: Thanksgiving storm, Gaza strikes kill 10, Nvidia chip halt, ECB chief pick, Bangkok blast, Depardieu trial, Norse Atlantic grounding, UK–EU summit deal · 25 Nov: US tariffs, Cairo fire, Miss Universe, Shenzhou · 24 Nov: Huawei, Sinner, Tidal ban · 22 Nov: Russian corvette sunk in Benghazi
+26 Nov: Thanksgiving storm, Gaza strikes kill 10, Nvidia chip halt, ECB chief pick, Bangkok blast, Depardieu trial, Norse Atlantic grounding, UK–EU summit deal, Tryzub laser report · 25 Nov: US tariffs, Cairo fire, Miss Universe, Shenzhou · 24 Nov: Huawei, Sinner, Tidal ban · 22 Nov: Russian corvette sunk in Benghazi
 
 ## Stat strip
 
-65 seats — NZ coalition one short | 164 trafficked workers rescued in Delhi | €556bn German 2027 budget passed | 155 Russian drones launched at Ukraine | 5.1% Brazil jobless rate, record low
+65 seats — NZ coalition one short | 164 trafficked workers rescued in Delhi | €556bn German 2027 budget passed | 155 Russian drones launched at Ukraine | 5.1% Brazil jobless rate, ties record low

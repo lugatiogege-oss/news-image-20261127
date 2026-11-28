@@ -42,6 +42,11 @@ def rgb(hexcode):
 
 C = {name: rgb(code) for name, code in HEX.items()}
 
+
+def lighten(colour, frac=0.6):
+    """Blend a region colour toward paper so datelines read on maroon."""
+    return tuple(int(c + (245 - c) * frac) for c in colour)
+
 # region key, short label for the bar, colour
 REGIONS = [
     ("N. AMERICA", "N. AMERICA", "#A83A3A"),
@@ -90,58 +95,58 @@ ROWS = [
     (1, "OCEANIA", "Elections", "Wellington",
      "NZ hung parliament; newcomer holds the keys",
      "Final count gives Luxon's coalition 65 of 130 seats, one short, after 484,865 special votes; Labour takes 36. Wong's Opportunity Party (7 seats) will decide the government.",
-     "New Zealand's kingmaker is a party that did not exist in parliament a month ago.",
+     "A newcomer party now decides who governs.",
      "WELLINGTON · ELECTIONS", "OFFICIAL", "ballot", 174.8, -41.3, "AP / Reuters", False),
     (2, "N. AMERICA", "Security", "Washington",
      "Hackers breach Air Force flagship cloud",
      "Intruders exploited a software flaw to reach the control plane of Cloud One, which holds personnel, pay and logistics data at 200+ Air Force sites. US Cyber Command was called in.",
-     "The breach sat undiscovered for weeks inside the Air Force's core network.",
+     "The breach reached the Air Force's core cloud.",
      "WASHINGTON · SECURITY", "REPORTED", "chip", -77.04, 38.9, "Reuters", False),
     (3, "EUROPE", "Politics", "Brussels",
      "EU budget summit ends with no deal",
      "Leaders broke off the 2028–2034 budget summit without agreement; talks resume 17 December. Costa's compromise was about €1.78 trillion over seven years.",
-     "Seven years of EU spending now waits on a December retry.",
+     "Seven years of EU spending waits on December.",
      "BRUSSELS · POLITICS", "REPORTED", "summit", 4.4, 50.8, "Euronews", False),
     (4, "EUROPE", "Economy", "Berlin",
      "Bundestag passes record €556bn 2027 budget",
-     "Germany's lower house passes a €556bn budget by 317 votes to 260, with €210.4bn new borrowing and €11.6bn for Ukraine in 2027.",
+     "Bundestag passes a €556bn budget, 317–260, with €210.4bn new borrowing and €11.6bn for Ukraine.",
      "", "BERLIN · ECONOMY", "OFFICIAL", "deal", 13.4, 52.5, "Reuters", False),
     (5, "EUROPE", "Security", "London",
      "DWP cyber incident knocks benefits offline",
-     "The DWP takes online services offline as a precaution after a cyber incident, leaving millions unable to access Universal Credit, PIP and State Pension services.",
-     "", "LONDON · SECURITY", "REPORTED", "satellite", -0.1, 51.5, "BBC / Reuters", False),
+     "DWP takes services offline after a cyber incident; millions cannot reach Universal Credit, PIP or State Pension.",
+     "", "LONDON · SECURITY", "REPORTED", "laptop", -0.1, 51.5, "BBC / Reuters", False),
     (6, "SUB-SAHARAN AFRICA", "Justice", "Mombasa",
      "Cult leader guilty over 123 deaths",
-     "Kenyan court convicts Paul Mackenzie of manslaughter for 123 Shakahola fast-to-death followers; 29 co-accused also convicted. He is already serving 200 years.",
-     "", "MOMBASA · JUSTICE", "OFFICIAL", "court", 39.7, -4.05, "Reuters / BBC", False),
+     "Mackenzie guilty over 123 Shakahola deaths; 29 co-accused also convicted. He is already serving 200 years.",
+     "", "MOMBASA · JUSTICE", "OFFICIAL", "gavel", 39.7, -4.05, "Reuters / BBC", False),
     (7, "EAST & SE ASIA", "Justice", "New Delhi",
      "India rescues 164 trafficked SE Asians",
-     "Delhi police free 92 Indonesians and 72 Malaysians confined and forced into a cyber-fraud racket; 350+ phones, ~170 computers and 174 passports seized.",
+     "92 Indonesians and 72 Malaysians freed; 350+ phones, ~170 computers, 174 passports seized.",
      "", "NEW DELHI · JUSTICE", "OFFICIAL", "protest", 77.2, 28.6, "Reuters", False),
-    (8, "EUROPE", "Security", "London",
-     "Russian sabotage in Europe up 16%",
-     "IISS counts Russian sabotage incidents up 16% in the year to September; over half hit critical infrastructure, with Germany and Poland most targeted.",
-     "", "LONDON · SECURITY", "REPORTED", "fire", -0.1, 51.5, "Reuters", False),
+    (8, "EUROPE", "Security", "Ludza",
+     "NATO jets scramble after drone breaches Latvia",
+     "Drone briefly enters Latvian airspace near Ludza; NATO jets and a Latvian drone deploy. Origin unknown.",
+     "", "LUDZA · SECURITY", "REPORTED", "jetscramble", 27.7, 56.5, "Reuters / Army Recognition", False),
     (9, "EUROPE", "War", "Kyiv",
      "Russia launches 155 drones at Ukraine",
-     "Air defences down or suppress 110 of 155 drones overnight; strikes recorded at 27 locations, with nine people injured in Kharkiv and Izium.",
+     "Defences down or suppress 110 of 155 drones; strikes at 27 locations, nine injured in Kharkiv and Izium.",
      "", "KYIV · WAR", "REPORTED", "airstrike", 30.5, 50.4, "h.ua", False),
     (10, "EUROPE", "Politics", "Brussels",
      "€45bn Ukraine loan stalls as 24 of 27 back it",
-     "EU leaders fail to finalise the extra €45bn loan for Ukraine in 2027; Hungary, Slovakia and Czechia hold out as Kyiv faces a €70bn financing gap.",
+     "EU fails to finalise the €45bn Ukraine loan; Hungary, Slovakia and Czechia hold out; Kyiv faces a €70bn gap.",
      "", "BRUSSELS · POLITICS", "REPORTED", "chart", 4.4, 50.8, "Brussels Morning / h.ua", False),
     (11, "OCEANIA", "Economy", "Canberra",
      "Australia passes 20% domestic gas law",
-     "Parliament requires LNG exporters to reserve up to 20% of output for home use from 2028; export licensing starts 1 January 2027. Western Australia is exempt.",
+     "LNG exporters must reserve up to 20% of output for home use from 2028; export licensing starts 1 January 2027.",
      "", "CANBERRA · ECONOMY", "OFFICIAL", "refinery", 149.1, -35.3, "Reuters", False),
     (12, "SUB-SAHARAN AFRICA", "Health", "Kampala",
      "Uganda starts first mRNA Ebola trial",
-     "Africa's first mRNA vaccine trial against Bundibugyo Ebola aims to enrol 224 volunteers, the first to test the shot in children aged 1 and above.",
+     "Africa's first mRNA Ebola trial aims to enrol 224 volunteers, first to test the shot in children aged 1+.",
      "", "KAMPALA · HEALTH", "OFFICIAL", "virus", 32.6, 0.3, "Reuters", False),
     (13, "EAST & SE ASIA", "Security", "Taipei",
      "30 Chinese warplanes circle Taiwan",
-     "Taiwan detects 30 Chinese military aircraft from 09:25, 26 crossing the median line, on the eve of local elections; Taipei scrambles jets, ships and missiles.",
-     "", "TAIPEI · SECURITY", "REPORTED", "grounded", 121.6, 25.0, "Taiwan MND / FTV", False),
+     "30 Chinese aircraft from 09:25, 26 cross the median line; Taipei scrambles jets, ships, missiles.",
+     "", "TAIPEI · SECURITY", "REPORTED", "jets", 121.6, 25.0, "Taiwan MND / FTV", False),
     (14, "EUROPE", "Defence", "Stockholm", "Five nations sign $6bn order for 430+ CV90s",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
     (15, "EUROPE", "Elections", "Madrid", "Spain's leaders hold final rallies before vote",
@@ -150,12 +155,12 @@ ROWS = [
      "", "", "", "REPORTED", None, None, None, "h.ua", False),
     (17, "EUROPE", "War", "Tula", "Ukraine strikes plant tied to Iskander fuel",
      "", "", "", "REPORTED", None, None, None, "h.ua", False),
-    (18, "EUROPE", "War", "Kyiv", "Nine Ukrainian children returned from Russia",
-     "", "", "", "REPORTED", None, None, None, "h.ua", False),
+    (18, "EUROPE", "War", "Nizhyn", "Russian strike on Nizhyn facility kills three, seven hurt",
+     "", "", "", "REPORTED", None, None, None, "Ukrinform / Shelter", False),
     (19, "EUROPE", "Economy", "London", "STOXX 600 up 0.9% as stocks extend recovery",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
-    (20, "EUROPE", "Defence", "Kyiv", "Ukraine combat-tests Trizub 3000 laser",
-     "", "", "", "REPORTED", None, None, None, "h.ua", False),
+    (20, "EUROPE", "Defence", "Bucharest", "Romania orders 66 more Lynx vehicles for €738m",
+     "", "", "", "REPORTED", None, None, None, "Rheinmetall / Reuters", False),
     (21, "N. AMERICA", "Economy", "New York", "Verizon in talks on $6bn deal to buy Fidium",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
     (22, "N. AMERICA", "Justice", "Newmarket", "Crown seeks 25 years for poison seller Law",
@@ -168,7 +173,7 @@ ROWS = [
      "", "", "", "REPORTED", None, None, None, "AP", False),
     (26, "LATIN AMERICA", "Security", "Mexico City", "Mexico complains to US over DEA tip line",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
-    (27, "LATIN AMERICA", "Economy", "Rio de Janeiro", "Brazil jobless rate hits record-low 5.1%",
+    (27, "LATIN AMERICA", "Economy", "Rio de Janeiro", "Brazil jobless rate ties record-low 5.1%",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
     (28, "MIDDLE EAST", "War", "Gaza City", "Hamas chief's last son survives Gaza strike",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
@@ -180,7 +185,7 @@ ROWS = [
      "", "", "", "REPORTED", None, None, None, "APS", False),
     (32, "SUB-SAHARAN AFRICA", "Security", "Lubero", "Uganda to pull troops from Lubero",
      "", "", "", "REPORTED", None, None, None, "BBC", False),
-    (33, "SUB-SAHARAN AFRICA", "Health", "Geneva", "Gavi restores $214m malaria funding",
+    (33, "SUB-SAHARAN AFRICA", "Health", "Geneva", "Gavi set to restore $214m malaria funding",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
     (34, "SUB-SAHARAN AFRICA", "Elections", "Bujumbura", "Burundi bars main rival from 2027 race",
      "", "", "", "REPORTED", None, None, None, "AFP", False),
@@ -190,7 +195,7 @@ ROWS = [
      "", "", "", "REPORTED", None, None, None, "AP", False),
     (37, "SOUTH ASIA", "Security", "Pathankot", "BSF shoots dead Pakistani intruder",
      "", "", "", "REPORTED", None, None, None, "PTI", False),
-    (38, "SOUTH ASIA", "Politics", "New Delhi", "India tells Netflix: block Pakistani shows",
+    (38, "SOUTH ASIA", "Politics", "New Delhi", "Modi cabinet clears 50% parliament expansion, women's quota",
      "", "", "", "REPORTED", None, None, None, "Reuters", False),
     (39, "SOUTH ASIA", "Security", "Vadodara", "Gujarat ATS foils JeM airbase plot",
      "", "", "", "REPORTED", None, None, None, "PTI / ANI", False),
@@ -223,19 +228,20 @@ STATS = [
     ("164", "trafficked workers rescued in Delhi"),
     ("€556bn", "German 2027 budget passed"),
     ("155", "Russian drones launched at Ukraine"),
-    ("5.1%", "Brazil jobless rate, record low"),
+    ("5.1%", "Brazil jobless rate, ties record low"),
 ]
 
-SUBHEAD = ("NZ hung parliament leaves centrists kingmakers · Hackers breach Air Force cloud · "
+SUBHEAD = ("NZ hung parliament leaves newcomer kingmaker · Hackers breach Air Force cloud · "
            "EU budget summit ends with no deal")
 
 EXCLUDED = ("26 Nov: Thanksgiving storm, Gaza strikes kill 10, Nvidia chip halt, ECB chief pick, "
-            "Bangkok blast, Depardieu trial, Norse Atlantic grounding, UK–EU summit deal · "
+            "Bangkok blast, Depardieu trial, Norse Atlantic grounding, UK–EU summit deal, Tryzub laser report · "
             "25 Nov: US tariffs, Cairo fire, Miss Universe, Shenzhou · 24 Nov: Huawei, Sinner, "
             "Tidal ban · 22 Nov: Russian corvette sunk in Benghazi")
 
-SOURCES_LINE = ("Sources: Reuters, AP, BBC, Guardian, Al Jazeera, Financial Times, UN News, Xinhua. "
-                "Every drawing original.")
+SOURCES_LINE = ("Sources: Reuters, AP, BBC, Euronews, AFP, APS, PTI/ANI, Xinhua, AAD, h.ua, FTV, "
+                "Taiwan MND, detikJabar, Brussels Morning, Army Recognition, Ukrinform, Shelter, "
+                "Rheinmetall, PM of Australia.")
 
 # ---------------------------------------------------------------- helpers
 
@@ -602,6 +608,81 @@ def picture(draw, kind, x, y, w, h):
                      fill=(214, 164, 60))
         draw.polygon([(px(52), py(66)), (px(48), py(88)), (px(56), py(88))],
                      fill=(214, 120, 50))
+    elif kind == "laptop":
+        # laptop showing a warning, with a benefits card beside it
+        draw.rectangle([x, y, x + w, y + h], fill=(214, 200, 160))
+        draw.rectangle([px(8), py(12), px(60), py(60)], fill=(28, 34, 60))
+        draw.rectangle([px(12), py(16), px(56), py(56)], fill=(58, 94, 160))
+        draw.polygon([(px(34), py(22)), (px(24), py(46)), (px(44), py(46))],
+                     fill=(232, 190, 90))
+        draw.rectangle([px(33), py(30), px(35), py(38)], fill=(28, 34, 60))
+        draw.ellipse([px(33), py(40), px(35), py(42)], fill=(28, 34, 60))
+        draw.polygon([(px(4), py(60)), (px(64), py(60)), (px(70), py(70)),
+                      (px(0), py(70))], fill=(70, 66, 60))
+        draw.rounded_rectangle([px(64), py(58), px(96), py(90)], radius=4,
+                               fill=C["paper"], outline=(150, 130, 100), width=1)
+        draw.rectangle([px(64), py(58), px(96), py(66)], fill=C["steel"])
+        draw.line([px(68), py(72), px(92), py(72)], fill=(150, 140, 120), width=2)
+        draw.line([px(68), py(78), px(86), py(78)], fill=(150, 140, 120), width=2)
+        draw.line([px(68), py(84), px(90), py(84)], fill=(150, 140, 120), width=2)
+    elif kind == "gavel":
+        # judge's gavel striking its sound block
+        draw.rectangle([x, y, x + w, y + h], fill=(214, 200, 160))
+        draw.rectangle([px(56), py(70), px(94), py(80)], fill=(120, 90, 60))
+        draw.ellipse([px(54), py(78), px(96), py(90)], fill=(90, 70, 50))
+        draw.line([px(20), py(82), px(58), py(34)], fill=(90, 70, 50), width=6)
+        draw.rectangle([px(46), py(16), px(76), py(36)], fill=(70, 52, 36))
+        draw.rectangle([px(42), py(12), px(48), py(40)], fill=(90, 70, 50))
+        draw.rectangle([px(74), py(12), px(80), py(40)], fill=(90, 70, 50))
+        for i in range(3):
+            draw.line([px(84 + i * 4), py(18 + i * 6), px(88 + i * 4), py(22 + i * 6)],
+                      fill=(120, 110, 96), width=2)
+    elif kind == "jets":
+        # two warplanes in flight, sky and cloud only, no prohibition sign
+        draw.rectangle([x, y, x + w, y + h], fill=(186, 202, 218))
+        for cx, cy, r in [(16, 12, 4), (84, 10, 4), (62, 42, 3), (28, 74, 4)]:
+            draw.ellipse([px(cx - r), py(cy - r), px(cx + r), py(cy + r)],
+                         fill=(220, 228, 235))
+        draw.rounded_rectangle([px(12), py(28), px(46), py(38)], radius=5, fill=C["paper"])
+        draw.polygon([(px(46), py(28)), (px(56), py(33)), (px(46), py(38))], fill=C["paper"])
+        draw.polygon([(px(20), py(28)), (px(26), py(16)), (px(30), py(28))],
+                     fill=(220, 225, 230))
+        draw.polygon([(px(24), py(38)), (px(30), py(50)), (px(34), py(38))],
+                     fill=(220, 225, 230))
+        draw.polygon([(px(12), py(28)), (px(6), py(20)), (px(12), py(24))],
+                     fill=(220, 225, 230))
+        for wx in (20, 27, 34):
+            draw.rectangle([px(wx), py(31), px(wx + 3), py(35)], fill=C["steel"])
+        draw.rounded_rectangle([px(52), py(60), px(78), py(68)], radius=4, fill=C["paper"])
+        draw.polygon([(px(78), py(60)), (px(86), py(64)), (px(78), py(68))], fill=C["paper"])
+        draw.polygon([(px(58), py(60)), (px(63), py(51)), (px(66), py(60))],
+                     fill=(220, 225, 230))
+        draw.polygon([(px(61), py(68)), (px(66), py(77)), (px(69), py(68))],
+                     fill=(220, 225, 230))
+        for wx in (58, 64, 70):
+            draw.rectangle([px(wx), py(62), px(wx + 2), py(66)], fill=C["steel"])
+    elif kind == "jetscramble":
+        # Latvia outline, red dashed border-crossing line near Ludza,
+        # a fighter jet and a small interceptor drone in flight
+        draw.rectangle([x, y, x + w, y + h], fill=(186, 202, 218))
+        outline = [(14, 30), (30, 18), (52, 14), (74, 20), (90, 28), (86, 46),
+                   (78, 62), (60, 74), (38, 78), (20, 66), (10, 48)]
+        draw.polygon([(px(a), py(b)) for a, b in outline],
+                     fill=(232, 220, 200), outline=(70, 90, 70))
+        for i in range(4):
+            draw.line([px(70 + i * 5), py(28 + i * 4), px(73 + i * 5), py(31 + i * 4)],
+                      fill=C["brick"], width=3)
+        draw.rounded_rectangle([px(16), py(30), px(44), py(38)], radius=4, fill=C["paper"])
+        draw.polygon([(px(44), py(30)), (px(52), py(34)), (px(44), py(38))], fill=C["paper"])
+        draw.polygon([(px(24), py(30)), (px(29), py(20)), (px(33), py(30))],
+                     fill=(220, 225, 230))
+        draw.polygon([(px(28), py(38)), (px(33), py(48)), (px(37), py(38))],
+                     fill=(220, 225, 230))
+        draw.rectangle([px(62), py(62), px(74), py(70)], fill=dark)
+        for rx, ry in [(58, 58), (78, 58), (58, 72), (78, 72)]:
+            draw.line([px(rx - 4), py(ry), px(rx + 4), py(ry)], fill=dark, width=2)
+            draw.ellipse([px(rx - 1), py(ry - 1), px(rx + 1), py(ry + 1)], fill=dark)
+        draw.line([px(68), py(70), px(68), py(78)], fill=dark, width=2)
 
 # ------------------------------------------------------------------- the map
 
@@ -687,7 +768,7 @@ def lead_story(draw, row, x0, y, width):
     disc_number(draw, x0 + 14, y + 14, num, radius=10,
                 colour=REGION_COLOUR[region], glyph=11)
     ky = y + 114
-    draw.text((x0, ky), kicker, font=sans_b(11), fill=REGION_COLOUR[region])
+    draw.text((x0, ky), kicker, font=sans_b(11), fill=lighten(REGION_COLOUR[region]))
     tag(draw, x0 + width - 62, ky - 1, pill, rgb(PILL_COLOUR[pill]), size=9)
     paint_lines(draw, split_lines(draw, head, serif_b(22), width)[:2],
                 x0, ky + 18, serif_b(22), C["paper"], gap=24)
@@ -708,7 +789,7 @@ def small_story(draw, row, x0, y0, width):
                 colour=REGION_COLOUR[region], glyph=10)
     ky = y0 + 60
     face = shrink_to_fit(draw, kicker, sans_b, width)
-    draw.text((x0, ky), kicker, font=face, fill=REGION_COLOUR[region])
+    draw.text((x0, ky), kicker, font=face, fill=lighten(REGION_COLOUR[region]))
     paint_lines(draw, split_lines(draw, head, serif_b(15), width)[:2],
                 x0, ky + 14, serif_b(15), C["paper"], gap=18)
     paint_lines(draw, split_lines(draw, desc, sans(11), width)[:3],
@@ -725,7 +806,7 @@ def bottom(draw, img):
 
     # pins for the 13 pictured stories; nudges keep the London/Brussels
     # cluster and the Kampala/Mombasa pair from sitting on each other
-    nudges = {3: (16, -12), 8: (-18, 10), 10: (14, 12), 12: (-14, -12)}
+    nudges = {3: (16, -12), 8: (-18, 10), 9: (18, 14), 10: (14, 12), 12: (-14, -12)}
     img.paste(dotted_world(), (map_x, by + 20))
     for row in ROWS[:13]:
         num, region = row[0], row[1]
@@ -794,7 +875,7 @@ def footer(draw):
     for line in lines[1:3]:
         draw.text((EDGE, y), line, font=face, fill=C["paper"])
         y += 13
-    note = "OFFICIAL authority figures · REPORTED press report · CLAIM one side's account"
+    note = "OFFICIAL authority · REPORTED press"
     draw.text((EDGE, 1004), note, font=sans(9), fill=C["mist"])
     sw = draw.textlength(SOURCES_LINE, font=sans(9))
     draw.text((PAGE - EDGE - sw, 1004), SOURCES_LINE, font=sans(9), fill=C["mist"])
