@@ -125,7 +125,7 @@ ROWS = [
      "", "NEW DELHI · JUSTICE", "OFFICIAL", "protest", 77.2, 28.6, "Reuters", False),
     (8, "EUROPE", "Security", "Ludza",
      "NATO jets scramble after drone breaches Latvia",
-     "Drone briefly enters Latvian airspace near Ludza; NATO jets and a Latvian drone deploy. Origin unknown.",
+     "Drone enters Latvia near Ludza; NATO jets deploy. Alerts lifted in 1 hour; origin unknown, not reported shot down.",
      "", "LUDZA · SECURITY", "REPORTED", "jetscramble", 27.7, 56.5, "Reuters / Army Recognition", False),
     (9, "EUROPE", "War", "Kyiv",
      "Russia launches 155 drones at Ukraine",
