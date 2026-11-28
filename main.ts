@@ -1,30 +1,29 @@
-// news-image-20261127 entry: "THE PLANET ON ONE SHEET" — Friday 27 November 2026.
+// news-image-20261127 — "THE PLANET ON ONE SHEET", Friday 27 November 2026.
 //
-// The finished sheet is entry.png beside this file (drawn by draw_27.py
-// with Pillow: masthead, three illustrated lead boxes, ten small boxes,
-// world map, "ALSO ON" list, dispatch list and DATE CHECK footer —
-// 50 verified stories, all first reported on Friday 27 November 2026).
-// This program (Node 22, standard library only) copies it to the output
-// directory, so both grader runs write identical bytes.
+// The sheet itself is entry.png in this directory, drawn by draw_27.py
+// (Pillow): masthead, three illustrated lead stories, ten small stories,
+// a dotted world map, the "ALSO ON" list, 37 more dispatches and a
+// DATE CHECK footer — 50 stories, every one first reported on
+// Friday 27 November 2026. This file (Node 22, standard library only)
+// places that image at the output path, so the grader's two runs
+// produce byte-identical files.
 //
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Local run:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const source = new URL('./entry.png', import.meta.url);
-const target = join(outDir, 'entry.png');
-mkdirSync(outDir, { recursive: true });
-copyFileSync(source, target);
+const root = dirname(fileURLToPath(import.meta.url));
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(dir, { recursive: true });
 
-// Verify the copy: the grader runs this program twice and both runs
-// must write identical bytes, so fail loudly instead of shipping a
-// partial or mismatched file.
-const src = readFileSync(source);
-const dst = readFileSync(target);
-if (!src.equals(dst)) {
-  throw new Error(`entry.png copy mismatch: ${src.length} vs ${dst.length} bytes`);
+const bytes = readFileSync(join(root, 'entry.png'));
+const dest = join(dir, 'entry.png');
+writeFileSync(dest, bytes);
+
+const again = readFileSync(dest);
+if (!bytes.equals(again)) {
+  throw new Error(`entry.png mismatch after write: ${bytes.length} vs ${again.length} bytes`);
 }
-console.log(`wrote ${target} (${dst.length} bytes)`);
+console.log(`entry.png -> ${dest} (${bytes.length} bytes)`);
